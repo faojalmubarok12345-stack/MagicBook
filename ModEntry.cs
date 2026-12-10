@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework.Graphics;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
@@ -11,6 +12,7 @@ namespace MagicBook
     {
         private const string ItemId = "Zall.MagicBook_Item";
         private const string QualifiedItemId = "(O)" + ItemId;
+        private const string BookTextureKey = "Zall.MagicBook/BookSprite";
 
         public override void Entry(IModHelper helper)
         {
@@ -21,6 +23,14 @@ namespace MagicBook
 
         private void OnAssetRequested(object? sender, AssetRequestedEventArgs e)
         {
+            // Memuat gambar book.png dari folder assets/
+            if (e.NameWithoutLocale.IsEquivalentTo(BookTextureKey))
+            {
+                e.LoadFromModFile<Texture2D>("assets/book.png", AssetLoadPriority.Medium);
+                return;
+            }
+
+            // Mendaftarkan item Magic Book dengan gambar book.png
             if (e.NameWithoutLocale.IsEquivalentTo("Data/Objects"))
             {
                 e.Edit(asset =>
@@ -36,7 +46,7 @@ namespace MagicBook
                             Type = "Basic",
                             Category = SObject.artisanGoodsCategory,
                             Price = 0,
-                            Texture = "Maps/springobjects",
+                            Texture = BookTextureKey,
                             SpriteIndex = 0,
                             Edibility = -300
                         };
