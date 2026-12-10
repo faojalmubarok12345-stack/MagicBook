@@ -1,0 +1,29 @@
+name: Build MagicBook
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 6
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '6.0.x'
+
+      - name: Build project
+        run: dotnet build -c Release
+
+      - name: Upload MagicBook.dll
+        uses: actions/upload-artifact@v4
+        with:
+          name: MagicBook-Build
+          path: "**/MagicBook.dll"
+          
