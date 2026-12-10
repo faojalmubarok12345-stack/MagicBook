@@ -1,0 +1,10 @@
+{
+  "Name": "Magic Book",
+  "Author": "Zall",
+  "Version": "1.0.0",
+  "Description": "Buku sihir 5 halaman super OP dan meriah untuk Stardew Valley 1.6.15.",
+  "UniqueID": "Zall.MagicBook",
+  "EntryDll": "MagicBook.dll",
+  "MinimumApiVersion": "4.3.2",
+  "UpdateKeys": []
+}
