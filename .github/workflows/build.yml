@@ -18,6 +18,13 @@ jobs:
         with:
           dotnet-version: '6.0.x'
 
+      - name: Create dummy game folder for ModBuildConfig
+        run: |
+          mkdir -p /tmp/stardew-dummy/Mods
+          touch /tmp/stardew-dummy/Stardew\ Valley.dll
+          touch /tmp/stardew-dummy/StardewModdingAPI.dll
+          echo "<Project><PropertyGroup><GamePath>/tmp/stardew-dummy</GamePath></PropertyGroup></Project>" > MagicBook.csproj.user
+
       - name: Build project
         run: dotnet build -c Release
 
